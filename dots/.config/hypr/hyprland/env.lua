@@ -77,7 +77,7 @@ if qt_is("6.12.0") then
 end
 
 -- Virtual environment
-hl.env("ILLOGICAL_IMPULSE_VIRTUAL_ENV", home_dir .. "/.local/state/quickshell/.venv")
+hl.env("QUICKSHELL_VIRTUAL_ENV", home_dir .. "/.local/state/quickshell/.venv")
 
 -- Wireless ADB: the adb server sends a TCP keepalive every second by default, which
 -- wakes a locked phone ~30 times a minute and roughly doubled its idle drain once
