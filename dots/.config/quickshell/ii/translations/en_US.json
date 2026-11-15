@@ -1669,7 +1669,7 @@
     "Connect via USB (ADB debugging) or set wireless IP in settings": "Connect via USB (ADB debugging) or set wireless IP in settings",
     "Window search": "Window search",
     "Style: Desaturated": "Style: Desaturated",
-    "Not all options are available in this app. You should also check the config file by hitting the \"Config file\" button on the topleft corner or opening ~/.config/illogical-impulse/config.json manually.": "Not all options are available in this app. You should also check the config file by hitting the \"Config file\" button on the topleft corner or opening ~/.config/illogical-impulse/config.json manually.",
+    "Not all options are available in this app. You should also check the config file by hitting the \"Config file\" button on the topleft corner or opening ~/.config/quickshell/config.json manually.": "Not all options are available in this app. You should also check the config file by hitting the \"Config file\" button on the topleft corner or opening ~/.config/quickshell/config.json manually.",
     "Sync your email account to start": "Sync your email account to start",
     "Pair a reachable device to mirror its screen": "Pair a reachable device to mirror its screen",
     "Toggle the battery charging status notch (iOS-style)": "Toggle the battery charging status notch (iOS-style)",
