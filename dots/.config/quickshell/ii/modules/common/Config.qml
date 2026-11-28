@@ -689,6 +689,8 @@ Singleton {
             return indicators.capsLock;
         case "numLock":
             return indicators.numLock;
+        case "layout":
+            return indicators.layout;
         case "pills":
             return indicators.pills;
         }
@@ -7026,6 +7028,8 @@ Singleton {
                     property bool microphone: true
                     property bool capsLock: true
                     property bool numLock: true
+                    // The tiling engine keybind (Super+Ctrl+Tab): every layout, the current one lit
+                    property bool layout: true
                     // Pills sent by scripts: `qs -c ii ipc call osd pill <icon> <label> <on|off|"">`
                     property bool pills: true
                 }

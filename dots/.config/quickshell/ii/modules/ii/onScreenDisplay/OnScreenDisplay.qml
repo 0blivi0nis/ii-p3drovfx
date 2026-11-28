@@ -260,20 +260,46 @@ Scope {
     readonly property bool pillsDrawn: IslandPolicy.ownsOsd || GlobalStates.osdConnectActive || root.tunerStyle
 
     function showPill(gateId: string, icon: string, label: string, state: string, caption: string): void {
-        if (!root.pillsDrawn || !Config.osdIndicatorEnabled(gateId))
-            return;
-        GlobalStates.osdPill = {
+        root.publishPill(gateId, {
             icon: icon,
             label: label,
             state: (state === "on" || state === "off") ? state : "",
             caption: caption
-        };
+        });
+    }
+
+    /// Shows a whole GlobalStates.osdPill object, for pills that carry more than the five
+    /// fields above (the layout pill's `options`, `index` and `position`).
+    function publishPill(gateId: string, pill: var): void {
+        if (!root.pillsDrawn || !Config.osdIndicatorEnabled(gateId))
+            return;
+        GlobalStates.osdPill = pill;
         root.protectionMessage = "";
         root.currentIndicator = "toggle";
         // Also written directly: `osd trigger` and the settings preview set the global
         // without going through currentIndicator, which then no longer changes here.
         GlobalStates.osdCurrentIndicator = "toggle";
         root.triggerOsd();
+    }
+
+    // Tiling engine (Super+Ctrl+Tab): a pill that also carries the whole cycle, so the Tuner
+    // draws every layout with the current one under the beam. Other faces show the label.
+    Connections {
+        target: HyprlandLayouts
+        function onSwitched() {
+            const current = HyprlandLayouts.options[HyprlandLayouts.index];
+            if (!current)
+                return;
+            root.publishPill("layout", {
+                icon: current.icon,
+                label: Translation.tr("Layout: %1").arg(current.label),
+                state: "",
+                caption: Translation.tr("Layout"),
+                options: HyprlandLayouts.options.map(option => option.label),
+                index: HyprlandLayouts.index,
+                position: HyprlandLayouts.position
+            });
+        }
     }
 
     Connections {

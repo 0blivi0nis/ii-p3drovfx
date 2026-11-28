@@ -178,6 +178,17 @@ Item {
                 }
 
                 ConfigSwitch {
+                    buttonIcon: "view_quilt"
+                    text: Translation.tr("Tiling engine")
+                    checked: Config.options.osd.indicators.layout
+                    onCheckedChanged: Config.options.osd.indicators.layout = checked
+
+                    StyledToolTip {
+                        text: Translation.tr("Show which layout is on when Super+Ctrl+Tab switches it")
+                    }
+                }
+
+                ConfigSwitch {
                     buttonIcon: "terminal"
                     text: Translation.tr("Pills from scripts")
                     checked: Config.options.osd.indicators.pills

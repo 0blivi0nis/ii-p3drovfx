@@ -7,7 +7,8 @@ import QtQuick
 
 /**
  * The Tuner OSD face: a round icon, then a ruler (the sliders), an OFF·ON selector (on/off
- * pills) or just the message (a plain notice).
+ * pills), a looping strip of options (a pill that carries `options`, like the tiling engine)
+ * or just the message (a plain notice).
  *
  * It has no background of its own and hugs its content: the Dynamic Island
  * (NotchContent.osdTargetWidth) and the standalone window (TunerOsdWindow) read
@@ -124,6 +125,8 @@ Item {
             case "keyboardBrightness":
                 return keyboardBody;
             case "toggle":
+                if ((root.pill.options ?? []).length > 1)
+                    return choiceBody;
                 return root.pillState !== "" ? switchBody : noticeBody;
             }
             return null;
@@ -203,6 +206,18 @@ Item {
         TunerSwitch {
             label: root.stripState(root.pill.label ?? "")
             on: root.pillState === "on"
+            ruler: Config.options.osd.tuner?.toggleRuler ?? false
+        }
+    }
+
+    Component {
+        id: choiceBody
+
+        TunerChoice {
+            label: root.pill.caption || root.pill.label || ""
+            options: root.pill.options ?? []
+            index: root.pill.index ?? 0
+            position: root.pill.position ?? 0
             ruler: Config.options.osd.tuner?.toggleRuler ?? false
         }
     }
