@@ -37,7 +37,7 @@ RELEVANCE_FLOOR = 0.5
 MAX_RESULTS = 6
 SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_ROOT = SCRIPT_DIR.parents[1]
-DEFAULT_CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "illogical-impulse/config.json"
+DEFAULT_CONFIG = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config")) / "quickshell/config.json"
 DEFAULT_OUTPUT = Path(os.environ.get("XDG_STATE_HOME", Path.home() / ".local/state")) / "quickshell/user/ai/settings_index.json"
 
 WIDGETS: dict[str, tuple[str, str]] = {

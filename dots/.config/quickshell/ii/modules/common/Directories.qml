@@ -60,7 +60,7 @@ Singleton {
     // Named copies of screenshots sent to a phone. kdeconnectd reads the file
     // while the transfer runs, so the copy has to outlive the overlay.
     property string phoneShare: FileUtils.trimFileProtocol(`${Directories.cache}/phone-share`)
-    property string shellConfig: FileUtils.trimFileProtocol(`${Directories.config}/illogical-impulse`)
+    property string shellConfig: FileUtils.trimFileProtocol(`${Directories.config}/quickshell`)
     property string shellConfigName: "config.json"
     property string shellConfigPath: `${Directories.shellConfig}/${Directories.shellConfigName}`
     // Durable mirror of the machine-local settings that presets never carry

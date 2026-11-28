@@ -1425,9 +1425,9 @@ class TestApplyBackstop(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.home = os.path.join(self.tmp.name, "home")
-        self.presets = os.path.join(self.home, ".config", "illogical-impulse", "presets")
+        self.presets = os.path.join(self.home, ".config", "quickshell", "presets")
         os.makedirs(self.presets)
-        self.config = os.path.join(self.home, ".config", "illogical-impulse", "config.json")
+        self.config = os.path.join(self.home, ".config", "quickshell", "config.json")
         with open(self.config, "w", encoding="utf-8") as f:
             json.dump({"configVersion": 1, "bar": {"height": 40}}, f)
         # notify-send would put a real popup on the tester's screen.

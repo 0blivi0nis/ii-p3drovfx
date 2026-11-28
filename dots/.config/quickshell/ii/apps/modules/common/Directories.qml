@@ -26,7 +26,7 @@ Singleton {
     readonly property string desktop: StandardPaths.standardLocations(StandardPaths.DesktopLocation)[0] || (home + "/Desktop")
 
     // Plain paths
-    readonly property string shellConfig: FileUtils.trimFileProtocol(`${config}/illogical-impulse`)
+    readonly property string shellConfig: FileUtils.trimFileProtocol(`${config}/quickshell`)
     readonly property string generatedMaterialThemePath: FileUtils.trimFileProtocol(`${state}/user/generated/colors.json`)
     // apps/ links these back to the shell's folders.
     readonly property string assetsPath: Quickshell.shellPath("assets")

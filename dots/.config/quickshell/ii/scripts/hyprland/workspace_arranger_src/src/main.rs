@@ -81,7 +81,7 @@ fn read_workspace_map_config() -> WorkspaceMapConfig {
     else {
         return default;
     };
-    let path = format!("{}/illogical-impulse/config.json", config_home);
+    let path = format!("{}/quickshell/config.json", config_home);
     let Ok(contents) = std::fs::read_to_string(&path) else {
         return default;
     };

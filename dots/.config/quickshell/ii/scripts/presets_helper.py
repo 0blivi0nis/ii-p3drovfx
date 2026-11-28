@@ -351,7 +351,7 @@ def current_config_version():
     # Config.qml moved or could not be read. The live config was written by
     # this build, so its own version is the next best answer.
     try:
-        path = os.path.join(user_home(), '.config', 'illogical-impulse', 'config.json')
+        path = os.path.join(user_home(), '.config', 'quickshell', 'config.json')
         with open(path, 'r', encoding='utf-8') as handle:
             value = json.load(handle).get('configVersion')
         if isinstance(value, int) and not isinstance(value, bool):

@@ -43,7 +43,7 @@ class StoreTestCase(unittest.TestCase):
         self.root = tempfile.mkdtemp(prefix="preset-store-test-")
         self.addCleanup(shutil.rmtree, self.root, ignore_errors=True)
         self.home = os.path.join(self.root, "home")
-        self.config_dir = os.path.join(self.home, ".config", "illogical-impulse")
+        self.config_dir = os.path.join(self.home, ".config", "quickshell")
         self.presets_dir = os.path.join(self.config_dir, "presets")
         os.makedirs(self.presets_dir)
         self.remotes = os.path.join(self.root, "remotes")

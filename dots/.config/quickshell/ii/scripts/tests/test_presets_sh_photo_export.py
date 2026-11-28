@@ -33,7 +33,7 @@ class TestPresetsShPhotoExport(unittest.TestCase):
             f.write(b"SAMPLE_PHOTO_CONTENT_12345")
 
         # Create config.json in ~/.config/quickshell/config.json
-        self.cfg_dir = os.path.join(self.home, ".config", "illogical-impulse")
+        self.cfg_dir = os.path.join(self.home, ".config", "quickshell")
         os.makedirs(self.cfg_dir, exist_ok=True)
         self.config_path = os.path.join(self.cfg_dir, "config.json")
         initial_config = {
@@ -71,7 +71,7 @@ class TestPresetsShPhotoExport(unittest.TestCase):
         res = self.run_cmd("save", "CatTheme")
         self.assertEqual(res.returncode, 0, f"save failed: {res.stderr}")
 
-        presets_dir = os.path.join(self.home, ".config", "illogical-impulse", "presets")
+        presets_dir = os.path.join(self.home, ".config", "quickshell", "presets")
         bundled_json = os.path.join(presets_dir, "CatTheme.json")
         bundled_photo = os.path.join(presets_dir, "CatTheme_photo0.png")
         self.assertTrue(os.path.isfile(bundled_json), "CatTheme.json should exist")
@@ -94,7 +94,7 @@ class TestPresetsShPhotoExport(unittest.TestCase):
 
         # 3. Simulate another user importing and loading the preset
         other_home = os.path.join(self.home, "other_user")
-        other_cfg_dir = os.path.join(other_home, ".config", "illogical-impulse")
+        other_cfg_dir = os.path.join(other_home, ".config", "quickshell")
         os.makedirs(other_cfg_dir, exist_ok=True)
         other_config = os.path.join(other_cfg_dir, "config.json")
         with open(other_config, "w", encoding="utf-8") as f:
@@ -175,7 +175,7 @@ class TestPresetsShPhotoExport(unittest.TestCase):
 
         # 3. Recipient has enabled settings
         other_home = os.path.join(self.home, "other_user2")
-        other_cfg_dir = os.path.join(other_home, ".config", "illogical-impulse")
+        other_cfg_dir = os.path.join(other_home, ".config", "quickshell")
         os.makedirs(other_cfg_dir, exist_ok=True)
         other_config = os.path.join(other_cfg_dir, "config.json")
         recipient_initial = {

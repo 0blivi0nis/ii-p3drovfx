@@ -10,7 +10,7 @@ import qs.modules.common.functions
 Singleton {
     id: root
 
-    readonly property string presetsFilePath: Directories.config + "/illogical-impulse/dock-presets.json"
+    readonly property string presetsFilePath: Directories.config + "/quickshell/dock-presets.json"
 
     property var presetsList: []
     property int currentPresetIndex: 0

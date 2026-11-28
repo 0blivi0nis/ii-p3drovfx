@@ -24,8 +24,8 @@ RUN="$(mktemp -d "${TMPDIR:-/tmp}/$ID.XXXX")"
 SOCKET="$ID"
 
 # Sandbox XDG dirs: the live config and colours, copied, so nothing is written back.
-mkdir -p "$RUN/config/illogical-impulse" "$RUN/state/quickshell/user" "$RUN/cache"
-cp "$HOME/.config/illogical-impulse/config.json" "$RUN/config/illogical-impulse/" 2>/dev/null
+mkdir -p "$RUN/config/quickshell" "$RUN/state/quickshell/user" "$RUN/cache"
+cp "$HOME/.config/quickshell/config.json" "$RUN/config/quickshell/" 2>/dev/null
 cp -r "$HOME/.local/state/quickshell/user/generated" "$RUN/state/quickshell/user/" 2>/dev/null
 
 cleanup() {

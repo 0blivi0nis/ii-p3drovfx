@@ -8,7 +8,7 @@ CONFIG_DIR="$XDG_CONFIG_HOME/quickshell/$QUICKSHELL_CONFIG_NAME"
 CACHE_DIR="$XDG_CACHE_HOME/quickshell"
 STATE_DIR="$XDG_STATE_HOME/quickshell"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SHELL_CONFIG_FILE="$XDG_CONFIG_HOME/illogical-impulse/config.json"
+SHELL_CONFIG_FILE="$XDG_CONFIG_HOME/quickshell/config.json"
 CONFIG_LOCK_FILE="$STATE_DIR/config-write.lock"
 MATUGEN_DIR="$XDG_CONFIG_HOME/matugen"
 terminalscheme="$SCRIPT_DIR/terminal/scheme-base.json"
@@ -1118,8 +1118,8 @@ main() {
     theme_file=""
     if [[ $valid_type -eq 0 ]]; then
         # Check if it's a custom or default theme
-        if [[ -f "$XDG_CONFIG_HOME/illogical-impulse/themes/$type_flag.json" ]]; then
-            theme_file="$XDG_CONFIG_HOME/illogical-impulse/themes/$type_flag.json"
+        if [[ -f "$XDG_CONFIG_HOME/quickshell/themes/$type_flag.json" ]]; then
+            theme_file="$XDG_CONFIG_HOME/quickshell/themes/$type_flag.json"
             valid_type=1
         elif [[ -f "$CONFIG_DIR/defaults/themes/$type_flag.json" ]]; then
             theme_file="$CONFIG_DIR/defaults/themes/$type_flag.json"

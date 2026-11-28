@@ -125,7 +125,7 @@ def home():
 
 
 def config_dir():
-    return os.path.join(home(), '.config', 'illogical-impulse')
+    return os.path.join(home(), '.config', 'quickshell')
 
 
 def presets_dir():

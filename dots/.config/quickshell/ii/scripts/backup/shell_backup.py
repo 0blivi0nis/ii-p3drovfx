@@ -37,10 +37,12 @@ MANIFEST_NAME = "ii-backup.json"
 #   preset-store   git clones of installed presets; links.json beside them is
 #                  the part that matters and is kept explicitly
 #   .git/.cache/__pycache__  the usual
+#   config/ii      the shell's own code: settings live beside it in
+#                  ~/.config/quickshell, but the code comes from the repository
 SKIP_DIRS = {".venv", "__pycache__", ".cache", ".git", "node_modules"}
 # Archive paths are <root key>/<path relative to that root>, so the root's own
 # directory name never appears in them.
-SKIP_DIR_PATHS = {("config", "preset-store")}
+SKIP_DIR_PATHS = {("config", "preset-store"), ("config", "ii")}
 # Kept even though its parent directory is skipped.
 KEEP_FILE_PATHS = {("config", "preset-store", "links.json")}
 SKIP_FILE_SUFFIXES = (".pyc", ".tmp", ".swp", ".lock", ".sock")
@@ -58,7 +60,7 @@ def _xdg(var: str, default: str) -> Path:
 def roots() -> list[tuple[str, Path]]:
     """The (key, path) pairs that make up a backup, in archive order."""
     return [
-        ("config", _xdg("XDG_CONFIG_HOME", ".config") / "illogical-impulse"),
+        ("config", _xdg("XDG_CONFIG_HOME", ".config") / "quickshell"),
         ("state", _xdg("XDG_STATE_HOME", ".local/state") / "quickshell"),
     ]
 

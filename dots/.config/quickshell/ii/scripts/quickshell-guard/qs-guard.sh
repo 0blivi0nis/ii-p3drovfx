@@ -41,7 +41,7 @@ cd "$HOME" 2>/dev/null || cd /
 # The allocator setting every other shell start uses (see hyprland/execs.lua).
 export MALLOC_CONF="${MALLOC_CONF:-narenas:1}"
 
-config="${XDG_CONFIG_HOME:-$HOME/.config}/illogical-impulse/config.json"
+config="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/config.json"
 
 have() { command -v "$1" >/dev/null 2>&1; }
 

@@ -100,7 +100,7 @@ Singleton {
     readonly property string storeScript: `${Directories.scriptPath}/preset_store.py`
     readonly property string presetsScript: `${Directories.scriptPath}/presets.sh`
     readonly property string presetsFolder: FileUtils.trimFileProtocol(
-        `${Directories.config}/illogical-impulse/presets`)
+        `${Directories.config}/quickshell/presets`)
 
     // ── Public API ───────────────────────────────────────────────────────────
 
