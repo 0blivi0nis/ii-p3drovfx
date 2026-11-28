@@ -923,7 +923,7 @@ done"
         fi
         if [[ "$type_flag" == "scheme-intense" ]]; then
             echo "[switchwall.sh] Applying intense surface boost to colors.json (mode: $mode_flag)" >&2
-            local _venv="${ILLOGICAL_IMPULSE_VIRTUAL_ENV:-${XDG_STATE_HOME:-$HOME/.local/state}/quickshell/.venv}"
+            local _venv="${QUICKSHELL_VIRTUAL_ENV:-${XDG_STATE_HOME:-$HOME/.local/state}/quickshell/.venv}"
             _venv="${_venv/#\~/$HOME}"
             local _py="python3"
             [[ -x "$_venv/bin/python3" ]] && _py="$_venv/bin/python3"
