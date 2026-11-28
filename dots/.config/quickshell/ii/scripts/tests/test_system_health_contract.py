@@ -106,7 +106,7 @@ class WiringTests(unittest.TestCase):
     def test_keybind_and_window_rules(self):
         keybinds = (DOTS / "hypr/hyprland/keybinds.lua").read_text(encoding="utf-8")
         rules = (DOTS / "hypr/hyprland/rules.lua").read_text(encoding="utf-8")
-        self.assertIn('"SUPER + CTRL + H", hl.dsp.global("quickshell:healthToggle")', keybinds)
+        self.assertIn('"SUPER + ALT + H", hl.dsp.global("quickshell:healthToggle")', keybinds)
         self.assertEqual(rules.count('"^(ii System Health)$"'), 2)
 
 

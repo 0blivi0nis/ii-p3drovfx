@@ -27,6 +27,65 @@ function workspace_in_group(i)
     return newVal
 end
 
+-- Monitors in a direction, for the Super+Ctrl family of keybinds. Hyprland's window.move has
+-- no monitor target, so a window reaches another monitor by moving to that monitor's active
+-- workspace. Every helper does nothing when no monitor lies that way.
+-- A monitor's box in layout coordinates (Hyprland reports the mode size; scale shrinks it).
+local function monitor_box(mon)
+    local scale = (mon.scale and mon.scale > 0) and mon.scale or 1
+    local x, y = mon.x or 0, mon.y or 0
+    return { left = x, top = y, right = x + (mon.width or 0) / scale, bottom = y + (mon.height or 0) / scale }
+end
+
+-- The monitor that lies entirely past the active one's edge in that direction (l, r, u, d).
+-- Of several, one that shares a stretch of that edge wins, then the nearest.
+function monitor_in_direction(dir)
+    local current = hl.get_active_monitor()
+    if not current then return nil end
+    local c = monitor_box(current)
+    local best, best_score = nil, nil
+    for _, mon in ipairs(hl.get_monitors() or {}) do
+        if mon.name ~= current.name and mon.enabled ~= false and not mon.is_mirror then
+            local m = monitor_box(mon)
+            local gap, lo, hi, mlo, mhi
+            if dir == "r" then gap, lo, hi, mlo, mhi = m.left - c.right, c.top, c.bottom, m.top, m.bottom
+            elseif dir == "l" then gap, lo, hi, mlo, mhi = c.left - m.right, c.top, c.bottom, m.top, m.bottom
+            elseif dir == "d" then gap, lo, hi, mlo, mhi = m.top - c.bottom, c.left, c.right, m.left, m.right
+            elseif dir == "u" then gap, lo, hi, mlo, mhi = c.top - m.bottom, c.left, c.right, m.left, m.right
+            else return nil end
+            if gap >= -1 then
+                local apart = math.max(0, mlo - hi, lo - mhi) -- 0 when the edges overlap
+                local score = apart * 4 + math.max(gap, 0)
+                if not best_score or score < best_score then
+                    best, best_score = mon, score
+                end
+            end
+        end
+    end
+    return best
+end
+
+function focus_monitor_dir(dir)
+    local target = monitor_in_direction(dir)
+    if target then hl.dispatch(hl.dsp.focus({ monitor = target.name })) end
+end
+
+-- follow = false leaves focus where it is (the window is sent), true goes with the window.
+function move_window_to_monitor_dir(dir, follow)
+    local target = monitor_in_direction(dir)
+    if not target or not target.active_workspace or not hl.get_active_window() then return end
+    if follow then
+        hl.dispatch(hl.dsp.window.move({ workspace = target.active_workspace }))
+    else
+        hl.dispatch(hl.dsp.window.move({ workspace = target.active_workspace, follow = false }))
+    end
+end
+
+function move_workspace_to_monitor_dir(dir)
+    local target = monitor_in_direction(dir)
+    if target then hl.dispatch(hl.dsp.workspace.move({ monitor = target.name })) end
+end
+
 -- The layout keybind's choice lives in a plain state file, not in a config file: writing a
 -- config file makes Hyprland reload, and a reload while Super is still held loses the Super
 -- release, which strands the shell's workspace-number overlay on screen. The file holds the

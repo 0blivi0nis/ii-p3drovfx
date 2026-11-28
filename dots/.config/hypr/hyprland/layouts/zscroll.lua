@@ -31,7 +31,7 @@
 -- Shortcuts, with zscroll_keybinds (each falls back to the normal action outside zscroll):
 --   Super + arrows             spatial focus; up/down keep the column
 --   Super + Shift + arrows     swap in that direction
---   Super + [ / ]              shrink / grow the focused window's width
+--   Super + [ / ]              shrink / grow the focused window's width (outside: prev/next workspace)
 --   Super + ; / '              fewer / more windows per row (until the next reload)
 --   Super + Shift + PgUp/PgDn  move the whole row up / down
 --   Super + wheel              previous / next row (own toggle, zscroll_wheel_rows)
@@ -479,7 +479,7 @@ function M.resize_message(sign)
         if in_zscroll() then
             hl.dispatch(hl.dsp.layout(string.format("resize %s%.3f", sign, resize_step())))
         else
-            hl.dispatch(hl.dsp.focus({ direction = sign == "-" and "l" or "r" }))
+            hl.dispatch(hl.dsp.focus({ workspace = sign == "-" and "-1" or "+1" }))
         end
     end
 end
@@ -614,10 +614,10 @@ if bool_option("zscroll_keybinds", false) then
     rebind("SUPER + BracketRight", M.resize_message("+"), { repeating = true })
     rebind("SUPER + Semicolon", M.guarded("capacity -1", hl.dsp.layout("splitratio -0.1"), false), { repeating = true })
     rebind("SUPER + Apostrophe", M.guarded("capacity +1", hl.dsp.layout("splitratio +0.1"), false), { repeating = true })
-    -- Super+Shift+PgUp/PgDn sent the window to the next workspace; inside zscroll
-    -- they move the whole row instead.
-    rebind("SUPER + SHIFT + Page_up", M.guarded("swaprow u", hl.dsp.window.move({ workspace = "-1" }), true))
-    rebind("SUPER + SHIFT + Page_down", M.guarded("swaprow d", hl.dsp.window.move({ workspace = "+1" }), true))
+    -- Super+Shift+PgUp/PgDn send the window to the previous/next workspace; inside
+    -- zscroll they move the whole row instead.
+    rebind("SUPER + SHIFT + Page_up", M.guarded("swaprow u", hl.dsp.window.move({ workspace = "-1", follow = false }), true))
+    rebind("SUPER + SHIFT + Page_down", M.guarded("swaprow d", hl.dsp.window.move({ workspace = "+1", follow = false }), true))
 end
 
 -- Super+wheel walks rows on zscroll. It has its own toggle, so it is not tied to
