@@ -27,6 +27,77 @@ function workspace_in_group(i)
     return newVal
 end
 
+-- The layout keybind's choice lives in a plain state file, not in a config file: writing a
+-- config file makes Hyprland reload, and a reload while Super is still held loses the Super
+-- release, which strands the shell's workspace-number overlay on screen. The file holds the
+-- chosen layout and the one in use before the first press (the config's own). After a reload
+-- or at login the layout is either still the choice (nothing sets it), back to that baseline
+-- (the config set it again: lay the choice over it), or something else - a layout picked in
+-- Settings -> Hyprland -> Layout, which wins, and the file is dropped.
+local LAYOUT_STATE = (os.getenv("XDG_STATE_HOME") or (HOME .. "/.local/state")) .. "/hypr/layout"
+
+local function read_layout_state()
+    local f = io.open(LAYOUT_STATE, "r")
+    if not f then return nil end
+    local chosen, base = f:read("l"), f:read("l")
+    f:close()
+    if chosen and base and chosen ~= "" then return chosen, base end
+end
+
+local function write_layout_state(chosen, base)
+    if chosen == base then
+        os.remove(LAYOUT_STATE)
+        return
+    end
+    local f = io.open(LAYOUT_STATE, "w")
+    if not f then
+        os.execute("mkdir -p '" .. LAYOUT_STATE:match("^(.*)/") .. "'")
+        f = io.open(LAYOUT_STATE, "w")
+        if not f then return end
+    end
+    f:write(chosen, "\n", base, "\n")
+    f:close()
+end
+
+function apply_saved_layout()
+    local chosen, base = read_layout_state()
+    if not chosen then return end
+    local current = tostring(hl.get_config("general:layout") or "")
+    if current == chosen then return end
+    if current == base then
+        hl.config({ general = { layout = chosen } })
+    else
+        os.remove(LAYOUT_STATE)
+    end
+end
+
+hl.on("hyprland.start", apply_saved_layout)
+hl.on("config.reloaded", apply_saved_layout)
+
+-- Step general:layout through `layoutCycle` (variables.lua), wrapping at either end. The switch
+-- is made here, so it works with the shell down, and remembered as above; the shell hears it
+-- as a custom event (iilayout,<step>,<layout>,<a;b;c>) and shows where in the cycle it landed.
+function cycle_layout(step)
+    local list = layoutCycle or { "dwindle", "master", "scrolling", "lua:zscroll", "monocle" }
+    if #list == 0 then return end
+    local current = tostring(hl.get_config("general:layout") or "")
+    local index = 0
+    for i, name in ipairs(list) do
+        if name == current then index = i end
+    end
+    local target
+    if index == 0 then
+        target = step > 0 and 1 or #list
+    else
+        target = (index - 1 + step) % #list + 1
+    end
+    local name = list[target]
+    hl.config({ general = { layout = name } })
+    local _, base = read_layout_state()
+    write_layout_state(name, base or current)
+    hl.dispatch(hl.dsp.event("iilayout," .. step .. "," .. name .. "," .. table.concat(list, ";")))
+end
+
 function parse_workspace_map()
     local home_dir = os.getenv("HOME")
     local f = io.open(home_dir .. "/.config/quickshell/config.json", "r")

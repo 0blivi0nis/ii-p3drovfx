@@ -222,6 +222,10 @@ end
 hl.bind("SUPER + ALT + Tab", hl.dsp.global("quickshell:tilingLayoutCycle"))
 --#/# bind = SUPER + ALT + SHIFT, Tab,, # Previous tiling layout
 hl.bind("SUPER + ALT + SHIFT + Tab", hl.dsp.global("quickshell:tilingLayoutCyclePrev"))
+--# Tiling engine: step through dwindle, master, scrolling, rows and monocle (layoutCycle in
+--# variables.lua). The shell shows where you landed; the choice survives reloads (hyprland/lib)
+hl.bind("CTRL + SUPER + Tab", function() cycle_layout(1) end, { description = "Window: Next tiling engine" })
+hl.bind("CTRL + SUPER + SHIFT + Tab", function() cycle_layout(-1) end, { description = "Window: Previous tiling engine" })
 
 -- hl.bind("ALT + F4",
 --     function() hl.exec_cmd(

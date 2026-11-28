@@ -16,4 +16,8 @@ volumeMixer = "~/.config/hypr/hyprland/scripts/launch_first_available.sh 'pavuco
 settingsApp = "XDG_CURRENT_DESKTOP=gnome ~/.config/hypr/hyprland/scripts/launch_first_available.sh 'qs -c $qsConfig ipc call settings toggle' 'systemsettings' 'gnome-control-center' 'better-control'"
 taskManager = "~/.config/hypr/hyprland/scripts/launch_first_available.sh 'gnome-system-monitor' 'plasma-systemmonitor --page-name Processes' 'command -v btop && kitty -1 fish -c btop'"
 
+-- Layouts Super+Ctrl+Tab cycles through, in order (Super+Ctrl+Shift+Tab goes backwards).
+-- Trim it in custom/variables.lua to the ones you use; "lua:zscroll" is the rows layout in layouts/.
+layoutCycle = { "dwindle", "master", "scrolling", "lua:zscroll", "monocle" }
+
 workspaceGroupSize = 10
