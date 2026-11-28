@@ -129,7 +129,7 @@ Item {
                 summary: EasyEffects.available
                     ? Translation.tr("Presets, the effect chain and per-device defaults in one window.")
                     : Translation.tr("EasyEffects isn't installed.")
-                keys: ["Super", "Ctrl", "E"]
+                keys: ["Super", "Alt", "E"]
                 canOpen: EasyEffects.available
                 checked: Config.options.easyEffects?.appEnable ?? true
                 onToggled: value => { if (Config.ready && Config.options.easyEffects) Config.options.easyEffects.appEnable = value; }

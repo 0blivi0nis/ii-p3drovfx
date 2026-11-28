@@ -108,7 +108,7 @@ StyledFlickable {
             last: false
             symbol: "dark_mode"
             title: Translation.tr("Always On Display")
-            subtitle: Translation.tr("Super + R, and the lock screen's timeout")
+            subtitle: Translation.tr("Super + Alt + O, and the lock screen's timeout")
             trailingKind: "switch"
             switchChecked: root.aodOn
             onActivated: {

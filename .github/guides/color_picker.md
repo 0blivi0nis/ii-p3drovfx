@@ -18,8 +18,8 @@ This guide details the architecture and configuration of the Intelligent Color P
 The color picker is triggered via Hyprland keybinds calling either Quickshell IPC or `hyprpicker` directly as a fallback.
 In `~/.config/hypr/custom/keybinds.lua`:
 ```lua
-hl.bind("SUPER + SHIFT + C", hl.dsp.global("quickshell:colorPickerLaunch"), { description = "Utilities: Pick color #RRGGBB" })
-hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("qs ipc call colorPickerLaunch trigger || hyprpicker -a"))
+hl.bind("SUPER + ALT + C", hl.dsp.global("quickshell:colorPickerLaunch"), { description = "Utilities: Pick color #RRGGBB" })
+hl.bind("SUPER + ALT + C", hl.dsp.exec_cmd("qs ipc call colorPickerLaunch trigger || hyprpicker -a"))
 ```
 
 ### 2. Quickshell Service Binding

@@ -11,7 +11,7 @@ import qs.modules.settings.configs.bar
 
 /**
  * An expressive Material 3 card configuring the Always On Display (OLED Saver).
- * Includes an interactive header with keybind hint (Super + R), master toggle,
+ * Includes an interactive header with keybind hint (Super + Alt + O), master toggle,
  * anti burn-in pixel shift toggle, and sliders for idle timeout and cursor hide delay.
  */
 Rectangle {
@@ -137,7 +137,22 @@ Rectangle {
                     }
 
                     KeyboardKey {
-                        key: "R"
+                        key: "Alt"
+                        pixelSize: Appearance.font.pixelSize.smallest
+                        horizontalPadding: 6
+                        verticalPadding: 2
+                        borderRadius: 4
+                    }
+
+                    StyledText {
+                        text: "+"
+                        font.pixelSize: Appearance.font.pixelSize.smallest
+                        font.weight: Font.Bold
+                        color: Appearance.colors.colOnSecondaryContainer
+                    }
+
+                    KeyboardKey {
+                        key: "O"
                         pixelSize: Appearance.font.pixelSize.smallest
                         horizontalPadding: 6
                         verticalPadding: 2
@@ -146,7 +161,7 @@ Rectangle {
                 }
 
                 StyledToolTip {
-                    text: Translation.tr("Super + R toggles Always On Display immediately on all monitors")
+                    text: Translation.tr("Super + Alt + O toggles Always On Display immediately on all monitors")
                 }
 
                 MouseArea {

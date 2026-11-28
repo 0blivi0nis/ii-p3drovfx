@@ -551,7 +551,7 @@ Item {
                     Layout.fillWidth: true
                     Layout.topMargin: backgroundRoot.cardGap - 4
                     text: Translation.tr("Toggle Media Mode")
-                    keys: ["Super", "Z"]
+                    keys: ["Super", "M"]
                 }
             }
         }

@@ -176,7 +176,7 @@ Scope {
                     horizontalAlignment: Text.AlignHCenter
                     textFormat: Text.MarkdownText
                     wrapMode: Text.Wrap
-                    text: `**${Translation.tr("Scratchpad")}**\n\n${Translation.tr("The scratchpad workspace is currently empty.")}\n\n${Translation.tr("Send windows here using SUPER + ALT + S.")}`
+                    text: `**${Translation.tr("Scratchpad")}**\n\n${Translation.tr("The scratchpad workspace is currently empty.")}\n\n${Translation.tr("Send windows here using SUPER + SHIFT + S.")}`
                     font.pixelSize: Appearance.font.pixelSize.small
                     color: Appearance.colors.colOnLayer0
                     palette.text: color
